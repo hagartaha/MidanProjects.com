@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Midan & Projects — Research grounded. Projects delivered.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1A3A5C;
+    --navy-dark:#0F2740;
+    --terracotta:#C0562A;
+    --terracotta-light:#E3A583;
+    --paper:#F7F4EE;
+    --sand:#DDD3C0;
+    --ink:#20232B;
+    --ink-soft:#565B66;
+    --sage:#7C9082;
+    --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+  }
+  h1,h2,h3,.serif{font-family:'Fraunces',serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid var(--sand);
+  }
+  nav .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:76px;
+  }
+  .logo{font-size:20px;font-weight:500;letter-spacing:0.01em;color:var(--navy);}
+  .logo em{font-style:italic;color:var(--terracotta);}
+  .navlinks{display:flex;gap:36px;font-size:14px;font-weight:500;color:var(--ink);}
+  .navlinks a{opacity:0.75;transition:opacity 0.2s;}
+  .navlinks a:hover, .navlinks a.active{opacity:1;}
+  .nav-cta{
+    font-size:13px;font-weight:500;
+    padding:9px 18px;
+    border:1px solid var(--navy);
+    border-radius:2px;
+    color:var(--navy);
+  }
+  .nav-cta:hover{background:var(--navy);color:var(--white);}
+
+  /* HERO */
+  .hero{
+    background:var(--navy);
+    color:var(--paper);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    padding:96px 32px 88px;
+    position:relative;
+    z-index:2;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--terracotta-light);
+    margin-bottom:22px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--terracotta-light);}
+  .hero h1{
+    font-size:52px;
+    font-weight:500;
+    line-height:1.12;
+    max-width:680px;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 .accent{color:var(--terracotta-light);font-style:italic;font-weight:400;}
+  .hero p.lede{
+    font-size:18px;
+    color:#C8D3DE;
+    max-width:480px;
+    margin-top:24px;
+    line-height:1.65;
+  }
+  .hero-ctas{display:flex;gap:16px;margin-top:40px;}
+  .btn-primary{
+    background:var(--terracotta);
+    color:var(--white);
+    padding:14px 28px;
+    font-size:14px;font-weight:500;
+    border-radius:2px;
+    display:inline-block;
+    transition:background 0.2s;
+  }
+  .btn-primary:hover{background:#a3491f;}
+  .btn-ghost{
+    border:1px solid #46617D;
+    color:var(--paper);
+    padding:14px 28px;
+    font-size:14px;font-weight:500;
+    border-radius:2px;
+    display:inline-block;
+  }
+  .btn-ghost:hover{border-color:var(--paper);}
+
+  /* route motif */
+  .route-svg{
+    position:absolute;
+    right:-40px; top:0; bottom:0;
+    width:520px;
+    z-index:1;
+    opacity:1;
+  }
+  @media (max-width:900px){ .route-svg{display:none;} }
+
+  /* SECTION HEADERS */
+  .section{padding:88px 0;}
+  .section-head{max-width:600px;margin-bottom:56px;}
+  .section-eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--terracotta);
+    margin-bottom:14px;
+  }
+  .section h2{font-size:32px;font-weight:500;color:var(--navy);line-height:1.25;}
+  .section-head p{color:var(--ink-soft);margin-top:14px;font-size:16px;}
+
+  /* RESULTS CHAIN (services) */
+  .chain{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+    border:1px solid var(--sand);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .chain-step{
+    background:var(--white);
+    padding:32px 26px;
+    border-right:1px solid var(--sand);
+    position:relative;
+  }
+  .chain-step:last-child{border-right:none;background:#EFE8DD;}
+  .chain-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--sage);
+    margin-bottom:14px;
+  }
+  .chain-step:last-child .chain-tag{color:var(--terracotta);}
+  .chain-step h3{font-size:17px;font-weight:500;color:var(--navy);margin-bottom:10px;line-height:1.35;}
+  .chain-step p{font-size:14px;color:var(--ink-soft);line-height:1.55;}
+  .chain-arrow{
+    position:absolute;right:-11px;top:50%;transform:translateY(-50%);
+    width:22px;height:22px;background:var(--paper);
+    border:1px solid var(--sand);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;color:var(--ink-soft);
+    z-index:3;
+  }
+  @media (max-width:860px){
+    .chain{grid-template-columns:1fr;}
+    .chain-step{border-right:none;border-bottom:1px solid var(--sand);}
+    .chain-arrow{display:none;}
+  }
+
+  /* ABOUT / CREDIBILITY */
+  .about{background:var(--white);border-top:1px solid var(--sand);border-bottom:1px solid var(--sand);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+  .about-grid p{color:var(--ink-soft);font-size:16px;margin-bottom:16px;}
+  .creds{display:flex;flex-direction:column;gap:22px;}
+  .cred{padding-left:18px;border-left:2px solid var(--terracotta);}
+  .cred .mono{font-size:12px;color:var(--terracotta);letter-spacing:0.05em;text-transform:uppercase;}
+  .cred h4{font-family:'Fraunces',serif;font-size:16px;color:var(--navy);margin-top:6px;font-weight:500;}
+  .cred p{font-size:14px;color:var(--ink-soft);margin-top:4px;}
+  @media (max-width:860px){.about-grid{grid-template-columns:1fr;gap:40px;}}
+
+  /* REGIONS */
+  .regions{padding:88px 0;}
+  .region-list{
+    display:flex;flex-wrap:wrap;gap:12px;
+    margin-top:8px;
+  }
+  .region-pill{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    padding:9px 18px;
+    border:1px solid var(--navy);
+    border-radius:20px;
+    color:var(--navy);
+  }
+
+  /* CTA BAND */
+  .cta-band{
+    background:var(--terracotta);
+    color:var(--white);
+  }
+  .cta-band .wrap{
+    padding:64px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:40px;
+  }
+  .cta-band h2{font-size:28px;font-weight:500;max-width:480px;line-height:1.3;}
+  .cta-band .btn-primary{background:var(--navy);}
+  .cta-band .btn-primary:hover{background:var(--navy-dark);}
+  @media (max-width:760px){
+    .cta-band .wrap{flex-direction:column;align-items:flex-start;}
+  }
+
+  /* FOOTER */
+  footer{background:var(--navy-dark);color:#8CA3B8;padding:48px 0 36px;}
+  .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;}
+  footer .logo{color:var(--paper);}
+  .footer-meta{font-size:13px;line-height:1.8;}
+  .footer-meta a:hover{color:var(--paper);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="logo">Midan <em>&</em> Projects</a>
+    <div class="navlinks">
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <a href="contact.html" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <svg class="route-svg" viewBox="0 0 400 560" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M60 40 C 130 80, 110 150, 160 190 S 240 230, 220 290 S 260 330, 250 380 S 300 430, 340 500" stroke="#5C84A8" stroke-width="1.6" stroke-dasharray="4 6" fill="none" opacity="0.95"/>
+    <circle cx="60" cy="40" r="4.5" fill="#E3A583"/>
+    <circle cx="160" cy="190" r="4.5" fill="#E3A583"/>
+    <circle cx="220" cy="290" r="4.5" fill="#E3A583"/>
+    <circle cx="250" cy="380" r="4.5" fill="#E3A583"/>
+    <circle cx="340" cy="500" r="5.5" fill="#C0562A"/>
+    <text x="73" y="44" fill="#C8D3DE" font-family="IBM Plex Mono" font-size="12">Delft</text>
+    <text x="173" y="194" fill="#C8D3DE" font-family="IBM Plex Mono" font-size="12">Tripoli</text>
+    <text x="233" y="294" fill="#C8D3DE" font-family="IBM Plex Mono" font-size="12">Cairo</text>
+    <text x="263" y="384" fill="#C8D3DE" font-family="IBM Plex Mono" font-size="12">Khartoum</text>
+    <text x="353" y="504" fill="#E8EEF3" font-family="IBM Plex Mono" font-size="12">Hargeisa</text>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow">Midan & Projects · Delft, Netherlands</div>
+    <h1>Programme management for<br>donor-funded work in <span class="accent">conflict-affected and fragile contexts</span></h1>
+    <p class="lede">Research grounded. Projects delivered. Consultancy support for community-based interventions, civil society, and rule-of-law programming across the MENA region.</p>
+    <div class="hero-ctas">
+      <a href="contact.html" class="btn-primary">Start a conversation</a>
+      <a href="services.html" class="btn-ghost">See how I work</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">How the work runs</div>
+      <h2>Four integrated service areas</h2>
+      <p>Rigorous research support, hands-on project management, and practical training — combined for donor-funded work in conflict-affected and fragile contexts.</p>
+    </div>
+    <div class="chain">
+      <div class="chain-step">
+        <div class="chain-tag">01</div>
+        <h3>Project Management</h3>
+        <p>Full project lifecycle management, consortium coordination, logframes, budget monitoring, and donor compliance.</p>
+        <div class="chain-arrow">→</div>
+      </div>
+      <div class="chain-step">
+        <div class="chain-tag">02</div>
+        <h3>Research Support</h3>
+        <p>Research design, fieldwork coordination, evidence synthesis, and academic and policy publication support.</p>
+        <div class="chain-arrow">→</div>
+      </div>
+      <div class="chain-step">
+        <div class="chain-tag">03</div>
+        <h3>Training & Capacity</h3>
+        <p>Project management and MEL training, logframe workshops, and proposal and grant writing skills development.</p>
+        <div class="chain-arrow">→</div>
+      </div>
+      <div class="chain-step">
+        <div class="chain-tag">04</div>
+        <h3>MEL & Grant Support</h3>
+        <p>MEL framework design, baseline-to-endline study coordination, and Horizon Europe and MFA proposal development.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap section">
+    <div class="about-grid">
+      <div>
+        <div class="section-eyebrow">About</div>
+        <h2 style="font-size:28px;color:var(--navy);font-weight:500;margin-bottom:18px;">Hagar Taha</h2>
+        <p>I run Midan & Projects from Delft, working at the intersection of research and programme delivery in conflict-affected and fragile contexts. Most recently, I managed a €3M+ Dutch MFA-funded research programme in Libya at Leiden University's Van Vollenhoven Institute, coordinating a seven-partner consortium from design through to close-out.</p>
+        <p>Before that, my work took me through fieldwork and consultancy roles across Sudan, Somaliland, and Egypt, with a research focus on community-based interventions in conflict and post-conflict settings. That combination is what Midan & Projects offers: research fluency and delivery discipline in the same person.</p>
+      </div>
+      <div class="creds">
+        <div class="cred">
+          <div class="mono">Education</div>
+          <h4>PhD, Political Science — SOAS</h4>
+          <p>MA, American University in Cairo (summa cum laude)</p>
+        </div>
+        <div class="cred">
+          <div class="mono">Languages</div>
+          <h4>Arabic (native) · English (C2) · Dutch (B2)</h4>
+        </div>
+        <div class="cred">
+          <div class="mono">Registration</div>
+          <h4>Midan & Projects — KVK 42104863, Netherlands</h4>
+        </div>
+        <div class="cred">
+          <div class="mono">Networks</div>
+          <h4>ARMA-NL member</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="regions" id="regions">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:24px;">
+      <div class="section-eyebrow">Regional focus</div>
+      <h2>Fieldwork and programme experience</h2>
+    </div>
+    <div class="region-list">
+      <span class="region-pill">Libya</span>
+      <span class="region-pill">Sudan</span>
+      <span class="region-pill">Somaliland</span>
+      <span class="region-pill">Egypt</span>
+      <span class="region-pill">Netherlands</span>
+      <span class="region-pill">Wider MENA</span>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="contact">
+  <div class="wrap">
+    <h2>Have a programme that needs steady hands and regional grounding?</h2>
+    <a href="contact.html" class="btn-primary">Get in touch</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <a href="index.html" class="logo">Midan <em>&</em> Projects</a>
+    <div class="footer-meta">
+      Delft, Netherlands · KVK 42104863<br>
+      <a href="mailto:Hagar.Taha@midanprojects.com">Hagar.Taha@midanprojects.com</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

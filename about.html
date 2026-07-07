@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Midan & Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1A3A5C;
+    --navy-dark:#0F2740;
+    --terracotta:#C0562A;
+    --terracotta-light:#E3A583;
+    --paper:#F7F4EE;
+    --sand:#DDD3C0;
+    --ink:#20232B;
+    --ink-soft:#565B66;
+    --sage:#7C9082;
+    --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;}
+  h1,h2,h3,.serif{font-family:'Fraunces',serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+
+  nav{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--sand);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;}
+  .logo{font-size:20px;font-weight:500;letter-spacing:0.01em;color:var(--navy);}
+  .logo em{font-style:italic;color:var(--terracotta);}
+  .navlinks{display:flex;gap:36px;font-size:14px;font-weight:500;color:var(--ink);}
+  .navlinks a{opacity:0.75;transition:opacity 0.2s;}
+  .navlinks a:hover, .navlinks a.active{opacity:1;}
+  .nav-cta{font-size:13px;font-weight:500;padding:9px 18px;border:1px solid var(--navy);border-radius:2px;color:var(--navy);}
+  .nav-cta:hover{background:var(--navy);color:var(--white);}
+
+  .page-hero{background:var(--navy);color:var(--paper);}
+  .page-hero .wrap{padding:72px 32px 56px;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--terracotta-light);margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--terracotta-light);}
+  .page-hero h1{font-size:40px;font-weight:500;line-height:1.2;max-width:640px;}
+  .page-hero p.lede{font-size:17px;color:#C8D3DE;max-width:520px;margin-top:18px;}
+
+  .section{padding:80px 0;}
+  .section-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--terracotta);margin-bottom:14px;}
+
+  .bio-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:64px;align-items:start;}
+  .bio-grid p{color:var(--ink-soft);font-size:16px;margin-bottom:16px;}
+  .bio-grid h2{font-size:26px;color:var(--navy);font-weight:500;margin-bottom:20px;}
+  @media (max-width:860px){.bio-grid{grid-template-columns:1fr;gap:40px;}}
+
+  .creds{display:flex;flex-direction:column;gap:22px;}
+  .cred{padding-left:18px;border-left:2px solid var(--terracotta);}
+  .cred .mono{font-size:12px;color:var(--terracotta);letter-spacing:0.05em;text-transform:uppercase;}
+  .cred h4{font-family:'Fraunces',serif;font-size:16px;color:var(--navy);margin-top:6px;font-weight:500;}
+  .cred p{font-size:14px;color:var(--ink-soft);margin-top:4px;}
+
+  .timeline{border-top:1px solid var(--sand);}
+  .t-row{display:grid;grid-template-columns:140px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--sand);}
+  .t-row .yr{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--terracotta);white-space:nowrap;}
+  .t-row h4{font-size:16px;color:var(--navy);font-weight:500;margin-bottom:6px;}
+  .t-row p{font-size:14px;color:var(--ink-soft);}
+  @media (max-width:600px){.t-row{grid-template-columns:1fr;gap:6px;}}
+
+  .about-white{background:var(--white);border-top:1px solid var(--sand);border-bottom:1px solid var(--sand);}
+
+  /* PUBLICATIONS */
+  .pubs-intro{max-width:640px;margin-bottom:36px;color:var(--ink-soft);font-size:16px;}
+  .pub-list{border-top:1px solid var(--sand);}
+  .pub-row{
+    display:grid;grid-template-columns:100px 1fr;gap:24px;
+    padding:22px 0;border-bottom:1px solid var(--sand);
+  }
+  .pub-row .yr{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--terracotta);white-space:nowrap;padding-top:2px;}
+  .pub-row a.pub-title{font-family:'Fraunces',serif;font-size:16px;color:var(--navy);font-weight:500;line-height:1.4;}
+  .pub-row a.pub-title:hover{text-decoration:underline;}
+  .pub-row .pub-venue{font-size:14px;color:var(--ink-soft);margin-top:4px;}
+  @media (max-width:600px){.pub-row{grid-template-columns:1fr;gap:4px;}}
+  .academia-cta{
+    margin-top:32px;display:flex;align-items:center;gap:14px;
+    padding:20px 24px;background:var(--paper);border:1px solid var(--sand);border-radius:4px;
+  }
+  .academia-cta p{font-size:14px;color:var(--ink-soft);margin:0;flex:1;}
+  .academia-cta a.btn-outline{
+    font-size:13px;font-weight:500;color:var(--navy);border:1px solid var(--navy);
+    padding:10px 18px;border-radius:2px;white-space:nowrap;
+  }
+  .academia-cta a.btn-outline:hover{background:var(--navy);color:var(--white);}
+
+  .cta-band{background:var(--terracotta);color:var(--white);}
+  .cta-band .wrap{padding:64px 32px;display:flex;align-items:center;justify-content:space-between;gap:40px;}
+  .cta-band h2{font-size:26px;font-weight:500;max-width:480px;line-height:1.3;}
+  .btn-primary{background:var(--navy);color:var(--white);padding:14px 28px;font-size:14px;font-weight:500;border-radius:2px;display:inline-block;transition:background 0.2s;}
+  .btn-primary:hover{background:var(--navy-dark);}
+  @media (max-width:760px){.cta-band .wrap{flex-direction:column;align-items:flex-start;}}
+
+  footer{background:var(--navy-dark);color:#8CA3B8;padding:48px 0 36px;}
+  .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;}
+  footer .logo{color:var(--paper);}
+  .footer-meta{font-size:13px;line-height:1.8;}
+  .footer-meta a:hover{color:var(--paper);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="logo">Midan <em>&</em> Projects</a>
+    <div class="navlinks">
+      <a href="services.html">Services</a>
+      <a href="about.html" class="active">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <a href="contact.html" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">About</div>
+    <h1>Research fluency and delivery discipline, in the same person</h1>
+    <p class="lede">A career built at the point where academic grounding in community-based interventions meets the practical demands of donor-funded programme management in conflict-affected and fragile contexts.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="bio-grid">
+      <div>
+        <div class="section-eyebrow">Background</div>
+        <h2>Hagar Taha</h2>
+        <p>I run Midan & Projects from Delft, working at the intersection of research and programme delivery in conflict-affected and fragile contexts across the MENA region.</p>
+        <p>Most recently, I managed a €3M+ Dutch Ministry of Foreign Affairs-funded research programme in Libya at Leiden University's Van Vollenhoven Institute, coordinating a seven-partner international consortium from design through to close-out. That role covered everything a consortium lead is responsible for: partner coordination, donor narrative and financial reporting, risk management, and MEL design, in a context where fragile operating conditions make all of that harder to get right.</p>
+        <p>Before moving into programme management, my academic work took me through fieldwork across Sudan, Somaliland, and Egypt, culminating in a PhD in Political Science from SOAS, University of London. My research focused on community-based interventions as a mechanism for peace and stability in conflict-affected settings — work grounded in how institutions and communities actually function locally, not just in how a logframe says they should. I later returned to the same region as a practitioner rather than a researcher, which is what shapes how I approach programme design now.</p>
+        <p>In 2026 I completed the Executive Programme in Project Management at Maastricht School of Management, and registered Midan & Projects as an independent consultancy to bring that combination of regional depth and delivery discipline to organisations that need both.</p>
+      </div>
+      <div class="creds">
+        <div class="cred">
+          <div class="mono">Education</div>
+          <h4>PhD, Political Science — SOAS, University of London</h4>
+          <p>MA, American University in Cairo (summa cum laude)</p>
+        </div>
+        <div class="cred">
+          <div class="mono">Recent training</div>
+          <h4>Executive Programme in Project Management</h4>
+          <p>Maastricht School of Management</p>
+        </div>
+        <div class="cred">
+          <div class="mono">Languages</div>
+          <h4>Arabic (native) · English (C2) · Dutch (B2)</h4>
+        </div>
+        <div class="cred">
+          <div class="mono">Registration</div>
+          <h4>Midan & Projects — KVK 42104863, Netherlands</h4>
+        </div>
+        <div class="cred">
+          <div class="mono">Networks</div>
+          <h4>ARMA-NL member</h4>
+        </div>
+        <div class="cred">
+          <div class="mono">Tools</div>
+          <h4>KoboToolbox, ODK, Power BI, Excel</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-white">
+  <div class="wrap section">
+    <div class="section-eyebrow">Career path</div>
+    <h2 style="font-size:26px;color:var(--navy);font-weight:500;margin-bottom:8px;">How the two sides came together</h2>
+    <div class="timeline">
+      <div class="t-row">
+        <div class="yr">2021 – 2025</div>
+        <div>
+          <h4>Project Officer, Van Vollenhoven Institute, Leiden University</h4>
+          <p>Managed a €3M+ Dutch MFA-funded research programme in Libya, coordinating a seven-partner international consortium from design through close-out.</p>
+        </div>
+      </div>
+      <div class="t-row">
+        <div class="yr">Earlier</div>
+        <div>
+          <h4>Fieldwork and academic research, MENA region</h4>
+          <p>Field-based doctoral and consultancy work across Sudan, Somaliland, and Egypt, focused on political and institutional dynamics in transitional contexts.</p>
+        </div>
+      </div>
+      <div class="t-row">
+        <div class="yr">2026</div>
+        <div>
+          <h4>Executive Programme in Project Management, MSM</h4>
+          <p>Formal project management training layered on top of years of practical consortium and donor-funded programme experience.</p>
+        </div>
+      </div>
+      <div class="t-row">
+        <div class="yr">2026 —</div>
+        <div>
+          <h4>Founder, Midan & Projects</h4>
+          <p>Independent consultancy offering programme management, research support, and training for donor-funded work in the MENA region.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="publications">
+  <div class="wrap">
+    <div class="section-eyebrow">Publications</div>
+    <h2 style="font-size:26px;color:var(--navy);font-weight:500;margin-bottom:16px;">Selected writing and research</h2>
+    <p class="pubs-intro">Peer-reviewed research and commentary on community-based interventions, conflict, and peacebuilding in Sudan, South Sudan, and Darfur, alongside broader writing on refugee integration and humanitarian intervention.</p>
+    <div class="pub-list">
+      <div class="pub-row">
+        <div class="yr">2020</div>
+        <div>
+          <a class="pub-title" href="http://heraldiss.onu.edu.ua/article/view/209267" target="_blank" rel="noopener">The Local Element of Peace: The Case for Community-Based Interventions in Darfur</a>
+          <div class="pub-venue">Journal of International and Political Studies</div>
+        </div>
+      </div>
+      <div class="pub-row">
+        <div class="yr">2019</div>
+        <div>
+          <a class="pub-title" href="http://delftmama.nl/unity-in-diversity-a-fresh-voice-in-refugee-work/" target="_blank" rel="noopener">Unity in Diversity: A Fresh Voice in Refugee Work</a>
+          <div class="pub-venue">DelftMama</div>
+        </div>
+      </div>
+      <div class="pub-row">
+        <div class="yr">2015</div>
+        <div>
+          <a class="pub-title" href="http://www.tandfonline.com/doi/abs/10.1080/02589001.2015.1075946?journalCode=cjca20" target="_blank" rel="noopener">Book Review: "War and Politics in Sudan: Cultural Identities and the Challenges of the Peace Process"</a>
+          <div class="pub-venue">Journal of Contemporary African Studies</div>
+        </div>
+      </div>
+      <div class="pub-row">
+        <div class="yr">2013</div>
+        <div>
+          <a class="pub-title" href="http://www.opendemocracy.net/hagar-taha/land-of-gold" target="_blank" rel="noopener">Land of Gold</a>
+          <div class="pub-venue">OpenDemocracy</div>
+        </div>
+      </div>
+      <div class="pub-row">
+        <div class="yr">2012</div>
+        <div>
+          <a class="pub-title" href="https://www.tandfonline.com/doi/abs/10.1080/00358533.2012.707518" target="_blank" rel="noopener">Book Review: "Humanitarian Intervention: A History"</a>
+          <div class="pub-venue">The Round Table</div>
+        </div>
+      </div>
+      <div class="pub-row">
+        <div class="yr">2012</div>
+        <div>
+          <a class="pub-title" href="http://www.e-ir.info/wp-content/uploads/Sudan-publication.pdf" target="_blank" rel="noopener">Year One of a Nation: South Sudan's Independence — a compendium of pieces from e-International Relations</a>
+          <div class="pub-venue">e-International Relations</div>
+        </div>
+      </div>
+      <div class="pub-row">
+        <div class="yr">2012</div>
+        <div>
+          <a class="pub-title" href="http://www.e-ir.info/2012/07/06/south-sudan-a-year-on-statehood-in-perspective/" target="_blank" rel="noopener">South Sudan a Year On: Statehood in Perspective</a>
+          <div class="pub-venue">e-International Relations</div>
+        </div>
+      </div>
+      <div class="pub-row">
+        <div class="yr">2012</div>
+        <div>
+          <a class="pub-title" href="http://thinkafricapress.com/sudan/darfur-understanding-conflict-cultures-politics-civil-society-bashir" target="_blank" rel="noopener">Finding Civil Society in Darfur</a>
+          <div class="pub-venue">Think Africa Press</div>
+        </div>
+      </div>
+      <div class="pub-row">
+        <div class="yr">2011</div>
+        <div>
+          <a class="pub-title" href="http://www.e-ir.info/2011/09/09/darfur-and-south-sudan-united-in-struggle-divided-by-future/" target="_blank" rel="noopener">Darfur and South Sudan: United in Struggle, Divided by Future?</a>
+          <div class="pub-venue">e-International Relations</div>
+        </div>
+      </div>
+    </div>
+    <div class="academia-cta">
+      <p>Additional academic publications and public presentations are available on request.</p>
+      <a class="btn-outline" href="https://soas.academia.edu/HagarTaha" target="_blank" rel="noopener">View full profile on Academia.edu</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Want to know if this is the right fit for your programme?</h2>
+    <a href="contact.html" class="btn-primary">Get in touch</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <a href="index.html" class="logo">Midan <em>&</em> Projects</a>
+    <div class="footer-meta">
+      Delft, Netherlands · KVK 42104863<br>
+      <a href="mailto:Hagar.Taha@midanprojects.com">Hagar.Taha@midanprojects.com</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — Midan & Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1A3A5C;
+    --navy-dark:#0F2740;
+    --terracotta:#C0562A;
+    --terracotta-light:#E3A583;
+    --paper:#F7F4EE;
+    --sand:#DDD3C0;
+    --ink:#20232B;
+    --ink-soft:#565B66;
+    --sage:#7C9082;
+    --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;}
+  h1,h2,h3,.serif{font-family:'Fraunces',serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+
+  nav{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--sand);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;}
+  .logo{font-size:20px;font-weight:500;letter-spacing:0.01em;color:var(--navy);}
+  .logo em{font-style:italic;color:var(--terracotta);}
+  .navlinks{display:flex;gap:36px;font-size:14px;font-weight:500;color:var(--ink);}
+  .navlinks a{opacity:0.75;transition:opacity 0.2s;}
+  .navlinks a:hover, .navlinks a.active{opacity:1;}
+  .nav-cta{font-size:13px;font-weight:500;padding:9px 18px;border:1px solid var(--navy);border-radius:2px;color:var(--navy);}
+  .nav-cta:hover{background:var(--navy);color:var(--white);}
+
+  .page-hero{background:var(--navy);color:var(--paper);}
+  .page-hero .wrap{padding:72px 32px 56px;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--terracotta-light);margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--terracotta-light);}
+  .page-hero h1{font-size:40px;font-weight:500;line-height:1.2;max-width:640px;}
+  .page-hero p.lede{font-size:17px;color:#C8D3DE;max-width:520px;margin-top:18px;}
+
+  .section{padding:80px 0;}
+  .section-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--terracotta);margin-bottom:14px;}
+  .section h2{font-size:28px;font-weight:500;color:var(--navy);line-height:1.25;margin-bottom:12px;}
+
+  /* SERVICE DETAIL BLOCKS - four integrated service areas */
+  .service-block{
+    display:grid;grid-template-columns:70px 1fr;gap:32px;
+    padding:36px 0;border-bottom:1px solid var(--sand);
+  }
+  .service-block:first-of-type{border-top:1px solid var(--sand);}
+  .service-tag{
+    font-family:'Fraunces',serif;font-size:28px;font-weight:500;
+    color:var(--terracotta-light);
+  }
+  .service-block h3{font-size:20px;color:var(--navy);font-weight:500;margin-bottom:12px;}
+  .service-block p{font-size:15px;color:var(--ink-soft);margin-bottom:10px;max-width:640px;}
+  .service-block ul{margin:0;padding:0;list-style:none;}
+  .service-block li{
+    font-size:14px;color:var(--ink-soft);padding-left:18px;position:relative;margin-bottom:6px;
+  }
+  .service-block li::before{content:"—";position:absolute;left:0;color:var(--terracotta);}
+  @media (max-width:640px){.service-block{grid-template-columns:1fr;gap:8px;}}
+
+  /* WORKING WITH ME */
+  .approach-white{background:var(--white);border-top:1px solid var(--sand);border-bottom:1px solid var(--sand);}
+  .approach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+  .approach-card{padding-left:18px;border-left:2px solid var(--terracotta);}
+  .approach-card h4{font-family:'Fraunces',serif;font-size:17px;color:var(--navy);margin-bottom:8px;font-weight:500;}
+  .approach-card p{font-size:14px;color:var(--ink-soft);}
+  @media (max-width:760px){.approach-grid{grid-template-columns:1fr;gap:28px;}}
+
+  .cta-band{background:var(--terracotta);color:var(--white);}
+  .cta-band .wrap{padding:64px 32px;display:flex;align-items:center;justify-content:space-between;gap:40px;}
+  .cta-band h2{font-size:26px;font-weight:500;max-width:480px;line-height:1.3;}
+  .btn-primary{background:var(--navy);color:var(--white);padding:14px 28px;font-size:14px;font-weight:500;border-radius:2px;display:inline-block;transition:background 0.2s;}
+  .btn-primary:hover{background:var(--navy-dark);}
+  @media (max-width:760px){.cta-band .wrap{flex-direction:column;align-items:flex-start;}}
+
+  footer{background:var(--navy-dark);color:#8CA3B8;padding:48px 0 36px;}
+  .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;}
+  footer .logo{color:var(--paper);}
+  .footer-meta{font-size:13px;line-height:1.8;}
+  .footer-meta a:hover{color:var(--paper);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="logo">Midan <em>&</em> Projects</a>
+    <div class="navlinks">
+      <a href="services.html" class="active">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <a href="contact.html" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">Services</div>
+    <h1>Four integrated service areas, one point of contact</h1>
+    <p class="lede">From first proposal draft to final donor report, structured the way MFA, EU, and INGO funders expect to see it.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-bottom:0;">
+  <div class="wrap">
+    <div class="section-head">
+      <p style="font-size:17px;color:var(--ink-soft);max-width:720px;">Midan & Projects offers four integrated service areas, combining rigorous research support with hands-on project management and practical training.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+
+    <div class="service-block">
+      <div class="service-tag">01</div>
+      <div>
+        <h3>Project Management</h3>
+        <ul>
+          <li>Full project lifecycle management — inception to close-out</li>
+          <li>Consortium coordination and multi-partner liaison</li>
+          <li>Logframe, Theory of Change, and results chain development</li>
+          <li>Work planning, budget monitoring, and donor compliance</li>
+          <li>Risk assessment and adaptive management</li>
+          <li>Grant reporting for Dutch MFA, EU, NWO, and bilateral donors</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="service-block">
+      <div class="service-tag">02</div>
+      <div>
+        <h3>Research Support</h3>
+        <ul>
+          <li>Research design and methodology development</li>
+          <li>Literature reviews and evidence synthesis</li>
+          <li>Fieldwork coordination and data collection management</li>
+          <li>Report writing and knowledge product development</li>
+          <li>Academic and policy publication support</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="service-block">
+      <div class="service-tag">03</div>
+      <div>
+        <h3>Training & Capacity</h3>
+        <ul>
+          <li>Project management training for NGO and research teams</li>
+          <li>Logframe and results-based management workshops</li>
+          <li>MEL framework design and implementation training</li>
+          <li>Proposal and grant writing skills development</li>
+          <li>Workshop design, facilitation, and training logistics</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="service-block">
+      <div class="service-tag">04</div>
+      <div>
+        <h3>MEL & Grant Support</h3>
+        <ul>
+          <li>MEL framework design and implementation</li>
+          <li>Baseline, midline, and endline study coordination</li>
+          <li>Horizon Europe and Dutch MFA proposal development</li>
+          <li>Consortium formation, partner mapping, and due diligence</li>
+          <li>Funding opportunity identification (NWO, EU, bilateral donors)</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="approach-white">
+  <div class="wrap section">
+    <div class="section-eyebrow">Working together</div>
+    <h2>What to expect</h2>
+    <div class="approach-grid" style="margin-top:32px;">
+      <div class="approach-card">
+        <h4>Direct, no overclaiming</h4>
+        <p>An honest read on what's achievable in the timeline and budget you have, including where the gaps are.</p>
+      </div>
+      <div class="approach-card">
+        <h4>Built for donor scrutiny</h4>
+        <p>Reporting and MEL structured to hold up to the kind of review MFA, EU, and institutional donors actually apply.</p>
+      </div>
+      <div class="approach-card">
+        <h4>Regionally grounded</h4>
+        <p>Design and delivery informed by fieldwork and lived experience across Libya, Sudan, Somaliland, and Egypt, not just desk research.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Interested in working together?</h2>
+    <a href="contact.html" class="btn-primary">Request a proposal</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <a href="index.html" class="logo">Midan <em>&</em> Projects</a>
+    <div class="footer-meta">
+      Delft, Netherlands · KVK 42104863<br>
+      <a href="mailto:Hagar.Taha@midanprojects.com">Hagar.Taha@midanprojects.com</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
